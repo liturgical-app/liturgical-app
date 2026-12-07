@@ -70,6 +70,19 @@
             {% if dayinfo['ember'] == 1 -%}
                 <p>Today is an <a href="https://en.wikipedia.org/wiki/Ember_days" target="_blank" rel="noopener noreferrer">Ember day</a></p>
             {% endif -%}
+            {% if dayinfo.get('additional') -%}
+                <hr class="my-4">
+                <h4>Additional observations</h4>
+                <ul>
+                {% for feast in dayinfo['additional'] -%}
+                    <script>console.log('Feast:', {{ feast | tojson }});</script>
+                    <li>
+                      <a href="{{ feast['type_url'] }}" target="_blank" rel="noopener noreferrer">{{ feast['type'] }}</a> of {%if feast['url'] %}
+                <a href="{{ feast['url'] }}" target="_blank" rel="noopener noreferrer">{{ feast['name'] }}</a>{% else %}{{ feast['name'] }}{% endif %}
+                    </li>
+                {% endfor -%}
+                </ul>
+            {% endif -%}
         </div>
     </div>
 
